@@ -1,0 +1,47 @@
+<domain type='kvm'>
+  <name>office</name>
+  <memory unit='MiB'>8192</memory>
+  <vcpu>4</vcpu>
+
+  <os>
+    <type arch='x86_64'>hvm</type>
+    <boot dev='cdrom'/>
+    <boot dev='hd'/>
+  </os>
+
+  <features>
+    <acpi/>
+    <apic/>
+  </features>
+
+  <cpu mode='host-passthrough'/>
+
+  <devices>
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='qcow2'/>
+      <source file='/var/lib/libvirt/images/office.qcow2'/>
+      <target dev='vda' bus='virtio'/>
+    </disk>
+
+    <disk type='file' device='cdrom'>
+      <driver name='qemu' type='raw'/>
+      <source file='/var/lib/libvirt/images/Windows2022.iso'/>
+      <target dev='hda' bus='ide'/>
+      <readonly />
+    </disk>
+
+    <disk type='file' device='cdrom'>
+      <driver name='qemu' type='raw'/>
+      <source file='/var/lib/libvirt/images/virtio-win.iso'/>
+      <target dev='hdb' bus='ide'/>
+      <readonly />
+    </disk>
+
+    <interface type='network'>
+      <source network='bridge-net'/>
+      <model type='virtio'/>
+    </interface>
+
+    <graphics type='vnc' port='-1' listen='0.0.0.0'/>
+  </devices>
+</domain>
